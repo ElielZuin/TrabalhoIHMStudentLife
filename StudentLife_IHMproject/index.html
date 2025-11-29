@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Life</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div id="app-container">
+        <!-- ================== LANDING ================== -->
+        <section id="landing" class="view active">
+            <!-- linhas de profundidade -->
+            <div class="landing-bg-lines"></div>
+
+            <div class="landing-wrapper">
+                <!-- JANELA PRINCIPAL -->
+                <div class="landing-window">
+                    <div class="landing-window-header">
+                        <div class="landing-logo-box">
+                            <span class="landing-logo-plus"></span>
+                        </div>
+                        <span class="landing-window-title">Student Life</span>
+                        <button class="landing-window-close" aria-label="Fechar">×</button>
+                    </div>
+
+                    <div class="landing-window-body">
+                        <h1 class="landing-main-title">
+                            <span>Student</span><br />
+                            <span>Life</span>
+                        </h1>
+
+                        <p class="landing-subtitle">
+                            Armazene seus trabalhos e projetos
+                        </p>
+
+                        <div class="landing-actions">
+                            <button id="btn-landing-login" class="btn landing-btn login">
+                                Login
+                            </button>
+                            <button id="btn-landing-register" class="btn landing-btn outline">
+                                Cadastrar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================== AUTH (LOGIN/CADASTRO) ================== -->
+        <section id="auth" class="view">
+            <div class="auth-wrapper">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <h2>Student Life</h2>
+                        <p>Acesse ou crie sua conta</p>
+                    </div>
+
+                    <div class="auth-tabs">
+                        <button class="auth-tab active" data-auth-tab="login">Login</button>
+                        <button class="auth-tab" data-auth-tab="register">Cadastrar</button>
+                    </div>
+
+                    <div class="auth-panels">
+                        <!-- Login -->
+                        <form id="login-form" class="auth-panel active">
+                            <div class="form-group">
+                                <label for="login-user">Usuário ou e-mail</label>
+                                <input id="login-user" type="text" autocomplete="username" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="login-password">Senha</label>
+                                <input id="login-password" type="password" autocomplete="current-password" required />
+                            </div>
+                            <p class="form-message" id="login-message"></p>
+                            <button type="submit" class="btn primary full">Entrar</button>
+                            <button type="button" class="btn text small" id="go-to-register">
+                                Não tem conta? Cadastre-se
+                            </button>
+                        </form>
+
+                        <!-- Cadastro -->
+                        <form id="register-form" class="auth-panel">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="reg-name">Nome</label>
+                                    <input id="reg-name" type="text" required />
+                                </div>
+                                <div class="form-group">
+                                    <label for="reg-lastname">Sobrenome</label>
+                                    <input id="reg-lastname" type="text" required />
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-username">Usuário</label>
+                                <input id="reg-username" type="text" autocomplete="username" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-email">E-mail</label>
+                                <input id="reg-email" type="email" autocomplete="email" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-password">Senha</label>
+                                <input id="reg-password" type="password" autocomplete="new-password" required />
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="reg-course">Curso</label>
+                                    <input id="reg-course" type="text" placeholder="Engenharia da Computação" />
+                                </div>
+                                <div class="form-group">
+                                    <label for="reg-level">Nível</label>
+                                    <input id="reg-level" type="number" min="1" max="10" placeholder="8" />
+                                </div>
+                            </div>
+
+                            <p class="form-message" id="register-message"></p>
+                            <button type="submit" class="btn primary full">
+                                Criar conta
+                            </button>
+                        </form>
+                    </div>
+
+                    <button type="button" class="btn ghost small" id="back-to-landing">
+                        ← Voltar
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================== APP ================== -->
+        <section id="app" class="view">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="header-left">
+                    <div class="logo-mark">+</div>
+                    <div class="brand">
+                        <span class="brand-title">Student Life</span>
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <!-- Desktop nav -->
+                    <nav class="main-nav desktop-nav">
+                        <button class="nav-link active" data-screen="dashboard">
+                            Início
+                        </button>
+                        <button class="nav-link" data-screen="projects">
+                            Meus projetos
+                        </button>
+                        <button class="nav-link" data-screen="notes">
+                            Anotações
+                        </button>
+                        <button class="nav-link" data-screen="schedule">
+                            Cronograma
+                        </button>
+                        <button class="nav-link" data-screen="subjects">
+                            Matérias
+                        </button>
+                        <button class="nav-link" data-screen="profile">
+                            Meus Dados
+                        </button>
+                        <button class="nav-link" data-screen="settings">
+                            Configuração
+                        </button>
+                        <button class="nav-link danger" id="logout-btn-desktop">
+                            Sair
+                        </button>
+                    </nav>
+
+                    <!-- Mobile hamburger -->
+                    <button id="hamburger" class="hamburger" aria-label="Abrir menu">
+                        <span></span><span></span><span></span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Mobile menu -->
+            <nav id="mobile-menu" class="mobile-menu">
+                <button class="nav-link active" data-screen="dashboard">
+                    Início
+                </button>
+                <button class="nav-link" data-screen="projects">
+                    Meus projetos
+                </button>
+                <button class="nav-link" data-screen="notes">
+                    Anotações
+                </button>
+                <button class="nav-link" data-screen="schedule">
+                    Cronograma
+                </button>
+                <button class="nav-link" data-screen="subjects">
+                    Matérias
+                </button>
+                <button class="nav-link" data-screen="profile">
+                    Meus Dados
+                </button>
+                <button class="nav-link" data-screen="settings">
+                    Configuração
+                </button>
+                <button class="nav-link danger" id="logout-btn-mobile">
+                    Sair
+                </button>
+            </nav>
+
+            <!-- Main content -->
+            <main class="main-content">
+                <!-- ===== DASHBOARD ===== -->
+                <section id="screen-dashboard" class="screen active">
+                    <div class="screen-inner dashboard">
+                        <div class="dashboard-main">
+                            <h1 class="big-title" id="welcome-title">
+                                Bem-vindo, Estudante!
+                            </h1>
+
+                            <div class="course-info">
+                                <p class="muted">Você está a cursar</p>
+                                <h2 id="course-name">Engenharia da Computação</h2>
+                                <p class="muted" id="course-level">Nível 8</p>
+                            </div>
+
+                            <div class="subjects">
+                                <h3>Matérias</h3>
+                                <ul id="subject-list">
+                                    <!-- preenchido via JS -->
+                                </ul>
+                            </div>
+                        </div>
+
+                        <aside class="dashboard-side">
+                            <div class="window-card">
+                                <div class="window-header small">
+                                    <span>Continuar projetos...</span>
+                                </div>
+                                <div class="window-body">
+                                    <ul id="recent-projects-list" class="simple-list">
+                                        <!-- últimos arquivos -->
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="window-card">
+                                <div class="window-header small">
+                                    <span>Próximos prazos</span>
+                                </div>
+                                <div class="window-body">
+                                    <ul id="dashboard-schedule-list" class="simple-list">
+                                        <!-- próximos eventos de cronograma -->
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <p class="link-text">
+                                Veja e edite o cronograma completo na aba
+                                <strong>Cronograma</strong>.
+                            </p>
+                        </aside>
+                    </div>
+                </section>
+
+                <!-- ===== PROJECTS ===== -->
+                <section id="screen-projects" class="screen">
+                    <div class="screen-inner">
+                        <div class="screen-header">
+                            <button class="back-link small" data-screen="dashboard">
+                                ← Voltar
+                            </button>
+                            <h1>Meus projetos</h1>
+                        </div>
+
+                        <div class="projects-layout">
+                            <div class="projects-left">
+                                <h2>Adicione pastas e/ou portfólios</h2>
+
+                                <div class="projects-actions">
+                                    <button id="btn-add-folder" class="btn small">
+                                        Nova pasta
+                                    </button>
+                                    <button id="btn-add-file" class="btn outline small">
+                                        Adicionar arquivo
+                                    </button>
+                                    <button id="btn-save-projects" class="btn outline small">
+                                        Salvar projetos
+                                    </button>
+                                    <input type="file" id="file-input" multiple hidden />
+                                </div>
+
+                                <div class="folder-icons" id="folder-icons">
+                                    <!-- ícones de pasta -->
+                                </div>
+                            </div>
+
+                            <div class="projects-right">
+                                <h3>Projetos recentes</h3>
+                                <ul id="project-file-list" class="project-file-list">
+                                    <!-- barras com arquivos -->
+                                </ul>
+                            </div>
+
+                            <button id="projects-fab" class="fab" title="Adicionar projeto">
+                                +
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===== NOTES ===== -->
+                <section id="screen-notes" class="screen">
+                    <div class="screen-inner">
+                        <div class="screen-header">
+                            <button class="back-link small" data-screen="dashboard">
+                                ← Voltar
+                            </button>
+                            <h1>Anotações</h1>
+                        </div>
+
+                        <div class="notes-layout">
+                            <div class="notes-left">
+                                <h2>Anote suas ideias</h2>
+
+                                <div class="notes-folders">
+                                    <button type="button" class="folder-block" data-media-type="images">
+                                        <div class="folder-icon"></div>
+                                        <span>Imagens</span>
+                                    </button>
+                                    <button type="button" class="folder-block" data-media-type="videos">
+                                        <div class="folder-icon"></div>
+                                        <span>Vídeos</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="notes-right">
+                                <form id="note-form" class="note-form">
+                                    <input id="note-text" type="text" placeholder="Digite uma nova anotação..." />
+                                    <button type="submit" class="btn small">Adicionar</button>
+                                </form>
+
+                                <ul id="note-list" class="note-list">
+                                    <!-- anotações -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===== SCHEDULE ===== -->
+                <section id="screen-schedule" class="screen">
+                    <div class="screen-inner">
+                        <div class="screen-header">
+                            <button class="back-link small" data-screen="dashboard">
+                                ← Voltar
+                            </button>
+                            <h1>Cronograma</h1>
+                        </div>
+
+                        <div class="schedule-layout">
+                            <div class="schedule-top">
+                                <div class="schedule-left">
+                                    <h2>Datas de entrega e<br />cronograma de aulas</h2>
+                                    <div class="schedule-bar"></div>
+                                </div>
+
+                                <div class="schedule-right">
+                                    <div class="calendar-icon" aria-hidden="true">
+                                        <div class="calendar-header"></div>
+                                        <div class="calendar-body">
+                                            <span></span><span></span><span></span>
+                                            <span></span><span></span><span></span>
+                                            <span></span><span></span><span></span>
+                                        </div>
+                                    </div>
+
+                                    <ul id="schedule-list" class="schedule-list">
+                                        <!-- itens -->
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <form id="schedule-form" class="schedule-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="schedule-date">Data</label>
+                                        <input id="schedule-date" type="date" required />
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="schedule-type">Tipo</label>
+                                        <select id="schedule-type" required>
+                                            <option value="trabalho">Trabalho / Entrega</option>
+                                            <option value="prova">Prova / Avaliação</option>
+                                            <option value="aula">Aula / Horário</option>
+                                            <option value="outro">Outro evento</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="schedule-description">Descrição</label>
+                                    <input id="schedule-description" type="text" placeholder="Ex.: Trabalho de Redes"
+                                        required />
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="schedule-subject">Matéria</label>
+                                    <input id="schedule-subject" type="text" placeholder="Ex.: Redes de Computadores" />
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="schedule-extra">Extras / observações (opcional)</label>
+                                    <input id="schedule-extra" type="text"
+                                        placeholder="Ex.: entrega no Moodle até 23h59" />
+                                </div>
+
+                                <p class="form-message" id="schedule-message"></p>
+                                <button type="submit" class="btn primary small">
+                                    Adicionar ao cronograma
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===== SUBJECTS (MATÉRIAS) ===== -->
+                <section id="screen-subjects" class="screen">
+                    <div class="screen-inner">
+                        <div class="screen-header">
+                            <button class="back-link small" data-screen="dashboard">
+                                ← Voltar
+                            </button>
+                            <h1>Matérias</h1>
+                        </div>
+
+                        <div class="subjects-manage-layout">
+                            <p class="muted">
+                                Cadastre as matérias que você está cursando neste semestre.
+                                Elas aparecem na tela inicial e podem ser usadas no cronograma.
+                            </p>
+
+                            <form id="subject-form" class="subject-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="subject-name">Nome da matéria</label>
+                                        <input id="subject-name" type="text" placeholder="Ex.: Redes de Computadores"
+                                            required />
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="subject-short">Apelido (opcional)</label>
+                                        <input id="subject-short" type="text" placeholder="Ex.: Redes" />
+                                    </div>
+                                </div>
+
+                                <p class="form-message" id="subject-message"></p>
+                                <button type="submit" class="btn primary small">
+                                    Adicionar matéria
+                                </button>
+                            </form>
+
+                            <ul id="subject-manage-list" class="subject-manage-list">
+                                <!-- matérias cadastradas -->
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===== PROFILE ===== -->
+                <section id="screen-profile" class="screen">
+                    <div class="screen-inner">
+                        <div class="screen-header">
+                            <button class="back-link small" data-screen="dashboard">
+                                ← Voltar
+                            </button>
+                            <h1>Meus Dados</h1>
+                        </div>
+
+                        <div class="profile-layout">
+                            <div class="profile-avatar">
+                                <div class="avatar-circle">
+                                    <span>👤</span>
+                                </div>
+                                <button class="btn small outline" type="button">
+                                    Alterar foto
+                                </button>
+                            </div>
+
+                            <form id="profile-form" class="profile-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="profile-name">Nome</label>
+                                        <input id="profile-name" type="text" />
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="profile-lastname">Sobrenome</label>
+                                        <input id="profile-lastname" type="text" />
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="profile-email">E-mail</label>
+                                    <input id="profile-email" type="email" />
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="profile-phone">Telefone</label>
+                                    <input id="profile-phone" type="tel" placeholder="(xx) xxxxx-xxxx" />
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="profile-address">Endereço</label>
+                                    <input id="profile-address" type="text" />
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="profile-course">Curso</label>
+                                        <input id="profile-course" type="text" />
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="profile-level">Nível</label>
+                                        <input id="profile-level" type="number" min="1" max="10" />
+                                    </div>
+                                </div>
+
+                                <p class="form-message" id="profile-message"></p>
+                                <button type="submit" class="btn primary">
+                                    Salvar dados
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ===== SETTINGS ===== -->
+                <section id="screen-settings" class="screen">
+                    <div class="screen-inner">
+                        <div class="screen-header">
+                            <button class="back-link small" data-screen="dashboard">
+                                ← Voltar
+                            </button>
+                            <h1>Configuração</h1>
+                        </div>
+
+                        <div class="settings-layout">
+                            <div class="settings-block">
+                                <h2>Tema</h2>
+                                <p class="muted">
+                                    Alternar entre tema claro e escuro neste dispositivo.
+                                </p>
+                                <button id="theme-toggle" class="btn small">Alternar tema</button>
+                            </div>
+
+                            <div class="settings-block">
+                                <h2>Dados locais</h2>
+                                <p class="muted">
+                                    Apaga os dados salvos deste usuário neste navegador.
+                                </p>
+                                <button id="clear-user-data" class="btn outline small danger-text">
+                                    Limpar dados do usuário
+                                </button>
+                            </div>
+
+                            <p class="muted version">
+                                Student Life · protótipo IHM · v1.0
+                            </p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- ===== MODAIS GERAIS ===== -->
+
+            <!-- Modal de pasta de projetos -->
+            <div id="folder-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+                <div class="modal-dialog">
+                    <header class="modal-header">
+                        <h2 id="folder-modal-title">Pasta</h2>
+                        <button type="button" class="modal-close" data-modal-close="folder-modal"
+                            aria-label="Fechar">×</button>
+                    </header>
+                    <p class="modal-subtitle">
+                        Arquivos salvos localmente apenas neste navegador, dentro desta pasta.
+                    </p>
+                    <ul id="folder-file-list" class="modal-file-list">
+                        <!-- arquivos da pasta -->
+                    </ul>
+                    <div class="modal-actions">
+                        <button type="button" class="btn ghost small" data-modal-close="folder-modal">Fechar</button>
+                        <button type="button" id="folder-add-file" class="btn small">Adicionar arquivo</button>
+                        <input type="file" id="folder-file-input" multiple hidden />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal de mídia (imagens / vídeos das anotações) -->
+            <div id="media-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+                <div class="modal-dialog">
+                    <header class="modal-header">
+                        <h2 id="media-modal-title">Imagens</h2>
+                        <button type="button" class="modal-close" data-modal-close="media-modal"
+                            aria-label="Fechar">×</button>
+                    </header>
+                    <p class="modal-subtitle">
+                        Arquivos salvos localmente neste navegador, para este usuário.
+                    </p>
+                    <ul id="media-file-list" class="modal-file-list">
+                        <!-- imagens/vídeos -->
+                    </ul>
+                    <div class="modal-actions">
+                        <button type="button" class="btn ghost small" data-modal-close="media-modal">Fechar</button>
+                        <button type="button" id="media-add-file" class="btn small">Adicionar arquivo</button>
+                        <input type="file" id="media-file-input" multiple hidden />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal de preview de arquivo (imagem, etc.) -->
+            <div id="preview-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+                <div class="modal-dialog modal-dialog-media">
+                    <header class="modal-header">
+                        <h2 id="preview-modal-title">Pré-visualizar arquivo</h2>
+                        <button type="button" class="modal-close" data-modal-close="preview-modal"
+                            aria-label="Fechar">×</button>
+                    </header>
+                    <div class="modal-media-content">
+                        <img id="preview-image" alt="Pré-visualização" />
+                        <p id="preview-fallback">
+                            Pré-visualização não disponível para este tipo de arquivo.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
